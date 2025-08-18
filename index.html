@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LuxuryWeb - Sample Pack</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-emerald-900 via-black to-green-900 text-white overflow-x-hidden">
+
+  <!-- Navbar -->
+  <nav class="flex items-center justify-between px-6 py-4 backdrop-blur-md bg-white/10 fixed top-0 left-0 w-full z-50 shadow-lg border-b border-white/10">
+    <h1 class="text-xl font-bold tracking-wide">EpulWolf</h1>
+
+    <ul class="hidden md:flex gap-6 text-base font-medium">
+      <li><a href="index.html" class="hover:text-green-300 transition">Home</a></li>
+      <li><a href="samplepack.html" class="hover:text-green-300 transition">Sample Pack</a></li>
+      <li><a href="remix.html" class="hover:text-green-300 transition">Jasa Remix</a></li>
+      <li><a href="sosial.html" class="hover:text-green-300 transition">Sosial Media</a></li>
+    </ul>
+
+    <!-- Hamburger -->
+    <button id="menu-btn" class="md:hidden focus:outline-none">
+      <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Mobile Sidebar -->
+  <div id="mobile-menu" class="fixed top-0 right-0 h-screen w-1/2 max-w-xs bg-green-950 flex flex-col items-start justify-start gap-4 text-base font-medium shadow-2xl translate-x-full transition-transform duration-500 z-50 pl-4 pt-6">
+    <a href="index.html" class="w-full hover:text-green-400 border-b border-green-800 pb-2">Home</a>
+    <a href="samplepack.html" class="w-full hover:text-green-400 border-b border-green-800 pb-2">Sample Pack</a>
+    <a href="remix.html" class="w-full hover:text-green-400 border-b border-green-800 pb-2">Jasa Remix</a>
+    <a href="sosial.html" class="w-full hover:text-green-400 border-b border-green-800 pb-2">Sosial Media</a>  
+  </div>
+
+  <!-- Hero Section -->
+  <section class="flex flex-col items-center justify-center text-center h-[60vh] px-6 pt-24">
+    <h1 class="text-4xl md:text-6xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-green-400 to-emerald-600 drop-shadow-lg">
+      Premium Sample Packs
+    </h1>
+    <p class="mt-4 text-base md:text-xl text-green-200 max-w-2xl leading-relaxed">
+      Koleksi sound berkualitas tinggi untuk producer modern. Siap pakai, mewah, dan penuh inspirasi.
+    </p>
+  </section>
+
+  <!-- Product Section -->
+  <section id="product-list" class="px-6 py-12 max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+    <!-- Produk dari Firebase akan muncul di sini -->
+  </section>
+
+  <!-- Footer -->
+  <footer class="text-center py-6 border-t border-green-700/30 text-green-300">
+    © 2025 EpulWolf.
+  </footer>
+
+  <!-- Firebase Script -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js";
+    import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-database.js";
+
+    const firebaseConfig = {
+  apiKey: "AIzaSyC8Ix3l6hzOvfomitKruGpEnLLV82Dpfro",
+  authDomain: "epul-wolf.firebaseapp.com",
+  projectId: "epul-wolf",
+  storageBucket: "epul-wolf.firebasestorage.app",
+  messagingSenderId: "706850970810",
+  appId: "1:706850970810:web:a10ba59c62b55a5b32f683",
+  measurementId: "G-CZ9RK5B6VJ"
+};
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    const productList = document.getElementById("product-list");
+
+    // Ambil data produk
+    const productRef = ref(db, "products");
+    onValue(productRef, (snapshot) => {
+      productList.innerHTML = "";
+      snapshot.forEach((child) => {
+        const product = child.val();
+        productList.innerHTML += `
+          <div class="bg-green-950/80 backdrop-blur-md p-6 rounded-xl shadow-lg hover:scale-105 transition transform">
+            <img src="${product.image}" alt="${product.name}" class="rounded-lg mb-4">
+            <h3 class="text-xl font-bold mb-2">${product.name}</h3>
+            <p class="text-green-300 mb-3">${product.description}</p>
+            <p class="font-semibold text-green-400 mb-4">Rp ${product.price.toLocaleString("id-ID")}</p>
+            <button class="w-full bg-green-600 hover:bg-green-700 py-2 rounded-lg transition">Beli Sekarang</button>
+          </div>
+        `;
+      });
+    });
+
+    // Mobile menu toggle
+    const menuBtn = document.getElementById("menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+    menuBtn.addEventListener("click", () => {
+      mobileMenu.classList.toggle("translate-x-0");
+      mobileMenu.classList.toggle("translate-x-full");
+    });
+  </script>
+
+</body>
+</html>
